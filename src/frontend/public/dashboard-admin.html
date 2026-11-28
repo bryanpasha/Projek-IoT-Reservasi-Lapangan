@@ -1,0 +1,333 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportSync Arena — Panel Kontrol Admin</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="hamburger-btn hamburger-toggle" type="button" aria-label="Buka navigasi menu" aria-expanded="true" aria-controls="app-drawer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <a class="app-brand" href="/admin" aria-label="SportSync Admin">
+        <div class="brand-mark" aria-hidden="true">A</div>
+        <span class="brand-title">SPORTSYNC</span>
+        <span class="brand-badge brand-badge-admin">Admin</span>
+      </a>
+    </div>
+    <span id="clock" class="app-clock" aria-label="Waktu Server Lokal"></span>
+  </header>
+
+  <!-- Left Sidebar Drawer -->
+  <aside id="app-drawer" class="left-sidebar" aria-label="Navigasi Menu Admin">
+    <div class="sidebar-drawer-header">
+      <span class="sidebar-nav-title">Panel Administrator</span>
+      <button class="sidebar-close-btn hamburger-toggle" type="button" aria-label="Tutup menu">✕</button>
+    </div>
+
+    <nav aria-label="Menu Admin">
+      <ul class="sidebar-menu">
+        <li>
+          <a href="#" class="sidebar-link active" data-tab="page-admin" onclick="switchTab(event,'page-admin')">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 3H5a2 2 0 00-2 2v4m6-6h10a2 2 0 012 2v4M9 3v18m0 0h10a2 2 0 002-2V9M9 21H5a2 2 0 01-2-2V9m0 0h18"/>
+            </svg>
+            <span>Monitor IoT Lapangan</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link" data-tab="page-admin-history" onclick="switchTab(event,'page-admin-history')">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+            </svg>
+            <span>Semua Transaksi</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <div class="system-status-pill is-checking" id="mqtt-sidebar-pill" role="status" aria-live="polite">
+        <span class="system-status-indicator" id="mqtt-sidebar-icon" aria-hidden="true"></span>
+        <span id="mqtt-sidebar-text">Memeriksa broker MQTT...</span>
+      </div>
+
+      <div class="sidebar-user-card">
+        <div class="user-avatar-badge" aria-hidden="true">ADM</div>
+        <div class="user-meta">
+          <p class="user-name" id="profile-name">Administrator</p>
+          <p class="user-email" id="profile-email">admin@sportsync.com</p>
+        </div>
+      </div>
+
+      <button onclick="handleLogout()" class="btn-logout" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+        <span>Keluar Admin</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main View -->
+  <main class="main-content" id="app-view">
+
+    <!-- TAB 1: DASHBOARD MONITOR IOT ADMIN -->
+    <div id="page-admin" class="tab-page active">
+      <div class="page-container admin-page-container">
+
+        <!-- INTRUSION ALERT BANNER (Impossible to miss hazard notification) -->
+        <div id="intrusion-alert-banner" class="security-alert-bar hidden" role="alert" aria-live="assertive">
+          <div class="alert-bar-content">
+            <div class="alert-icon-wrap" aria-hidden="true">
+              <svg xmlns="http://www.w3.org/2000/svg" width="24" height="24" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+              </svg>
+            </div>
+            <div class="alert-text-wrap">
+              <h2 class="alert-heading">PERINGATAN KEAMANAN: DETEKSI PENYUSUP!</h2>
+              <p class="alert-details" id="intrusion-alert-desc">Gerakan terdeteksi di Lapangan saat jadwal sewa kosong. Sensor PIR aktif.</p>
+            </div>
+          </div>
+          <div class="alert-actions-wrap">
+            <button onclick="dismissIntrusionAlert()" class="btn-alert-dismiss" type="button">
+              Abaikan / Tutup
+            </button>
+          </div>
+        </div>
+
+        <!-- Compact Admin Control Desk Header & KPI Strip -->
+        <header class="admin-desk-header">
+          <div class="admin-desk-intro">
+            <div class="hero-tag">
+              <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.3" d="M9 12l2 2 4-4m5.618-4.016A11.955 11.955 0 0112 2.944a11.955 11.955 0 01-8.618 3.04A12.02 12.02 0 003 9c0 5.591 3.824 10.29 9 11.622 5.176-1.332 9-6.03 9-11.622 0-1.042-.133-2.052-.382-3.016z"/>
+              </svg>
+              <span>Pusat Kendali Operasional Lapangan</span>
+            </div>
+            <h1 class="admin-desk-title">Monitoring Aktuator &amp; Sensor Keamanan</h1>
+            <p class="admin-desk-desc">
+              Pantau kondisi fisik relay lampu lapangan, jadwal penggunaan real-time, serta kendali sensor PIR dan alarm buzzer.
+            </p>
+          </div>
+
+          <!-- KPI Summary Cards -->
+          <section class="kpi-grid admin-kpi-grid" aria-label="Status Sistem Real-Time">
+            <div class="kpi-tile">
+              <div class="kpi-tile-header">
+                <span>Status Koneksi MQTT</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8.111 16.404a5.5 5.5 0 017.778 0M12 20h.01m-7.08-7.071c3.904-3.905 10.236-3.905 14.141 0M1.394 9.393c5.857-5.857 15.355-5.857 21.213 0"/>
+                </svg>
+              </div>
+              <span class="kpi-num neutral kpi-status-value kpi-mqtt-val" id="mqtt-kpi-value" role="status" aria-live="polite">Memeriksa...</span>
+              <span class="kpi-status-note" id="mqtt-kpi-note"></span>
+            </div>
+
+            <div class="kpi-tile">
+              <div class="kpi-tile-header">
+                <span>Status Lampu Lapangan ON</span>
+                <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                  <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+                </svg>
+              </div>
+              <span id="admin-relay-count" class="kpi-num accent">0</span>
+              <span class="kpi-status-note">Dari 1 unit lapangan aktif (Lapangan A)</span>
+            </div>
+          </section>
+        </header>
+
+        <!-- Per-Court Real-time IoT Grid -->
+        <section aria-labelledby="heading-iot-panel">
+          <div class="admin-section-bar">
+            <h2 id="heading-iot-panel" class="section-headline admin-section-title">
+              <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6V4m0 2a2 2 0 100 4m0-4a2 2 0 110 4m-6 8a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4m6 6v10m6-2a2 2 0 100-4m0 4a2 2 0 110-4m0 4v2m0-6V4"/>
+              </svg>
+              <span>Panel Kontrol Lapangan A &amp; Sensor IoT</span>
+            </h2>
+          </div>
+
+          <div class="court-grid admin-iot-grid single-admin-iot-grid">
+
+            <!-- Card Lapangan 1 -->
+            <article class="admin-court-iot-card" id="court-iot-card-1">
+              <div class="admin-card-header">
+                <div class="court-header-left">
+                  <span class="court-badge-letter">A</span>
+                  <div class="court-header-titles">
+                    <span class="court-sport-kicker">Futsal Vinyl (ESP32 Node #1)</span>
+                    <h3 class="admin-court-title">Lapangan A</h3>
+                  </div>
+                </div>
+                <span class="status-pill ready" id="iot-status-1">
+                  <span class="status-pill-dot"></span>
+                  <span>Tersedia</span>
+                </span>
+              </div>
+
+              <div class="admin-card-body">
+                <!-- ZONA 1: TELEMETRI -->
+                <div class="admin-zone-telemetry">
+                  <span class="admin-zone-label">Telemetri Real-Time</span>
+                  <div class="admin-telemetry-row">
+                    <span class="admin-telemetry-key">Lampu Lapangan</span>
+                    <span class="status-pill" id="iot-relay-1">
+                      <span class="status-pill-dot"></span>
+                      <span>OFF</span>
+                    </span>
+                  </div>
+                  <div class="admin-telemetry-row">
+                    <span class="admin-telemetry-key">Status Gerak (PIR)</span>
+                    <span class="status-pill ready" id="iot-pir-1">
+                      <span class="status-pill-dot"></span>
+                      <span>Siaga (Anti-Penyusup)</span>
+                    </span>
+                  </div>
+                  <div class="admin-telemetry-row">
+                    <span class="admin-telemetry-key">Mikrokontroler</span>
+                    <span class="admin-telemetry-meta">ESP32 (GPIO 18, 25, 27)</span>
+                  </div>
+                </div>
+
+                <!-- ZONA 2: SAKELAR PERANGKAT -->
+                <div class="admin-zone-switches">
+                  <span class="admin-zone-label">Sakelar Perangkat</span>
+
+                  <!-- PIR ON/OFF Toggle Switch -->
+                  <div class="pir-control-box">
+                    <div class="pir-control-meta">
+                      <span class="pir-title">Sensor Anti-Penyusup</span>
+                      <span class="pir-subtext" id="pir-label-1">Siaga (Anti-Penyusup)</span>
+                    </div>
+                    <label class="tactile-switch" aria-label="Sakelar PIR Lapangan A">
+                      <input type="checkbox" id="pir-toggle-1" checked onchange="handlePirToggle(1, this.checked)" />
+                      <span class="switch-track"></span>
+                    </label>
+                  </div>
+
+                  <!-- Alarm Buzzer Switch -->
+                  <div class="pir-control-box buzzer-control-box" id="buzzer-box-1">
+                    <div class="pir-control-meta">
+                      <span class="pir-title">Alarm Buzzer</span>
+                      <span class="pir-subtext buzzer-subtext" id="buzzer-label-1">Diam</span>
+                    </div>
+                    <label class="tactile-switch" aria-label="Sakelar Alarm Buzzer Lapangan A">
+                      <input type="checkbox" id="buzzer-toggle-1" disabled onchange="handleBuzzerToggle(1, this.checked)" />
+                      <span class="switch-track"></span>
+                    </label>
+                  </div>
+                </div>
+              </div>
+            </article>
+
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Footer Situs -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div>
+            <strong class="footer-brand-title">SportSync IoT Smart Court Arena</strong>
+            <p class="footer-brand-desc">
+              Platform reservasi terintegrasi aktuator kelistrikan Relay, lampu indikator status, dan sensor keamanan anti-penyusup.
+            </p>
+          </div>
+          <div>
+            <span>© 2026 SportSync Arena. Seluruh hak cipta dilindungi.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- TAB 2: SEMUA DATA RESERVASI ADMIN -->
+    <div id="page-admin-history" class="tab-page">
+      <div class="page-container admin-page-container">
+        <div class="data-card">
+          <div class="data-card-header">
+            <div>
+              <h2 class="data-card-title">Semua Transaksi Reservasi</h2>
+              <p class="data-card-subtitle">Rekapitulasi seluruh reservasi dan intervensi penghentian sesi</p>
+            </div>
+            <span id="admin-history-count" class="data-counter-badge">0 Transaksi</span>
+          </div>
+
+          <div class="table-responsive" role="region" aria-label="Tabel Semua Transaksi Reservasi" tabindex="0">
+            <table class="app-table">
+              <thead>
+                <tr>
+                  <th scope="col">ID Booking</th>
+                  <th scope="col">Nama Pemesan</th>
+                  <th scope="col">Lapangan</th>
+                  <th scope="col">Waktu Mulai</th>
+                  <th scope="col">Durasi</th>
+                  <th scope="col">Status</th>
+                  <th scope="col">Aksi Kontrol</th>
+                </tr>
+              </thead>
+              <tbody id="tabel-admin-riwayat">
+                <tr id="admin-empty-row">
+                  <td colspan="7" class="empty-state-cell">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M4 6h16M4 10h16M4 14h16M4 18h16"/>
+                    </svg>
+                    <p class="font-bold text-foreground">Belum ada transaksi</p>
+                    <p class="text-xs text-muted">Data transaksi dari pelanggan akan tampil di sini.</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+
+      <!-- Footer Situs -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div>
+            <strong class="footer-brand-title">SportSync IoT Smart Court Arena</strong>
+            <p class="footer-brand-desc">
+              Platform reservasi terintegrasi aktuator kelistrikan Relay, lampu indikator status, dan sensor keamanan anti-penyusup.
+            </p>
+          </div>
+          <div>
+            <span>© 2026 SportSync Arena. Seluruh hak cipta dilindungi.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+  </main>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <!-- Confirm Dialog -->
+  <div id="confirm-dialog-overlay" class="hidden" role="dialog" aria-modal="true" aria-labelledby="confirm-dialog-title">
+    <div class="confirm-dialog">
+      <div class="confirm-dialog-icon" aria-hidden="true">
+        <svg xmlns="http://www.w3.org/2000/svg" width="22" height="22" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z"/>
+        </svg>
+      </div>
+      <p id="confirm-dialog-title" class="confirm-dialog-title"></p>
+      <p id="confirm-dialog-body"  class="confirm-dialog-body"></p>
+      <div class="confirm-dialog-actions">
+        <button id="confirm-dialog-cancel"  class="confirm-cancel-btn"  type="button">Batalkan</button>
+        <button id="confirm-dialog-confirm" class="confirm-confirm-btn" type="button">Ya, Lanjutkan</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>

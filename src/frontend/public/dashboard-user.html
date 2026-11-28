@@ -1,0 +1,477 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportSync Arena — Dashboard Pelanggan</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- Top Navigation Bar -->
+  <header class="app-header">
+    <div class="header-left">
+      <button class="hamburger-btn hamburger-toggle" type="button" aria-label="Buka navigasi menu" aria-expanded="true" aria-controls="app-drawer">
+        <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/>
+        </svg>
+      </button>
+      <a class="app-brand" href="/dashboard" aria-label="SportSync Arena">
+        <div class="brand-mark" aria-hidden="true">S</div>
+        <span class="brand-title">SPORTSYNC</span>
+        <span class="brand-badge">Arena</span>
+      </a>
+    </div>
+    <span id="clock" class="app-clock" aria-label="Waktu Server Lokal"></span>
+  </header>
+
+  <!-- Left Sidebar Drawer -->
+  <aside id="app-drawer" class="left-sidebar" aria-label="Navigasi Menu Utama">
+    <div class="sidebar-drawer-header">
+      <span class="sidebar-nav-title">Menu Navigasi</span>
+      <button class="sidebar-close-btn hamburger-toggle" type="button" aria-label="Tutup menu">✕</button>
+    </div>
+
+    <nav aria-label="Menu Aplikasi">
+      <ul class="sidebar-menu">
+        <li>
+          <a href="#" class="sidebar-link active" data-tab="page-home" onclick="switchTab(event,'page-home')">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 12l2-2m0 0l7-7 7 7M5 10v10a1 1 0 001 1h3m10-11l2 2m-2-2v10a1 1 0 01-1 1h-3m-6 0h6"/>
+            </svg>
+            <span>Daftar Lapangan</span>
+          </a>
+        </li>
+        <li>
+          <a href="#" class="sidebar-link" data-tab="page-history" onclick="switchTab(event,'page-history')">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+            </svg>
+            <span>Riwayat Booking</span>
+          </a>
+        </li>
+        <li>
+          <a href="https://wa.me/6281321150030" target="_blank" rel="noopener noreferrer" class="sidebar-link">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M8 12h.01M12 12h.01M16 12h.01M21 12c0 4.418-4.03 8-9 8a9.863 9.863 0 01-4.255-.949L3 20l1.395-3.72C3.512 15.042 3 13.574 3 12c0-4.418 4.03-8 9-8s9 3.582 9 8z"/>
+            </svg>
+            <span>Bantuan Pengelola</span>
+          </a>
+        </li>
+      </ul>
+    </nav>
+
+    <div class="sidebar-bottom">
+      <!-- Status Gateway IoT (diisi dari GET /api/status oleh script.js) -->
+      <div class="system-status-pill is-checking" id="gateway-pill" role="status" aria-live="polite">
+        <span class="system-status-indicator" id="gateway-icon" aria-hidden="true"></span>
+        <span id="gateway-text">Memeriksa...</span>
+      </div>
+
+      <!-- User Profile Card -->
+      <div class="sidebar-user-card">
+        <div class="user-avatar-badge" aria-hidden="true">U</div>
+        <div class="user-meta">
+          <p class="user-name" id="profile-name">Pelanggan</p>
+          <p class="user-email" id="profile-email">user@sportsync.com</p>
+        </div>
+      </div>
+
+      <button onclick="handleLogout()" class="btn-logout" type="button">
+        <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+          <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 16l4-4m0 0l-4-4m4 4H7m6 4v1a3 3 0 01-3 3H6a3 3 0 01-3-3V7a3 3 0 013-3h4a3 3 0 013 3v1"/>
+        </svg>
+        <span>Keluar Akun</span>
+      </button>
+    </div>
+  </aside>
+
+  <!-- Main View -->
+  <main class="main-content" id="app-view">
+
+    <!-- TAB 1: BERANDA / DAFTAR LAPANGAN -->
+    <div id="page-home" class="tab-page active">
+      <div class="page-container">
+
+        <!-- Hero Header -->
+        <header class="hero-box">
+          <div class="hero-tag">
+            <svg xmlns="http://www.w3.org/2000/svg" width="15" height="15" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.2" d="M13 10V3L4 14h7v7l9-11h-7z"/>
+            </svg>
+            <span>Gelanggang Futsal &amp; Otomasi Lampu IoT</span>
+          </div>
+          <h1 class="hero-title">Reservasi Jadwal Lapangan A</h1>
+          <p class="hero-desc">
+            Tentukan jadwal dan durasi sewa Lapangan A (Futsal Vinyl), lalu selesaikan pembayaran. Lampu lapangan menyala otomatis tepat pada jam mulai yang Anda pesan.
+          </p>
+        </header>
+
+        <!-- KPI Status Ringkas -->
+        <section class="kpi-grid" aria-label="Ringkasan Status Lapangan">
+          <div class="kpi-tile">
+            <div class="kpi-tile-header">
+              <span>Lapangan Tersedia</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <span id="kpi-available" class="kpi-num ready">1</span>
+          </div>
+          <div class="kpi-tile">
+            <div class="kpi-tile-header">
+              <span>Sedang Digunakan</span>
+              <svg xmlns="http://www.w3.org/2000/svg" width="16" height="16" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+              </svg>
+            </div>
+            <span id="kpi-occupied" class="kpi-num occupied">0</span>
+          </div>
+        </section>
+
+        <!-- Showcase Lapangan A & Jadwal Terpesan Hari Ini -->
+        <section aria-labelledby="heading-courts">
+          <h2 id="heading-courts" class="section-headline">
+            <svg xmlns="http://www.w3.org/2000/svg" width="20" height="20" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M19 11H5m14 0a2 2 0 012 2v6a2 2 0 01-2 2H5a2 2 0 01-2-2v-6a2 2 0 012-2m14 0V9a2 2 0 00-2-2M5 11V9a2 2 0 012-2m0 0V5a2 2 0 012-2h6a2 2 0 012 2v2M7 7h10"/>
+            </svg>
+            <span>Unit Lapangan &amp; Jadwal Sesi Hari Ini</span>
+          </h2>
+
+          <div class="single-court-showcase">
+            <div id="court-grid" class="court-grid single-court-grid">
+              <!-- Diisi secara dinamis oleh script.js -->
+            </div>
+
+            <!-- Panel Jadwal Terpesan Lapangan A -->
+            <aside class="schedule-panel-card" aria-labelledby="heading-today-schedule">
+              <div class="schedule-panel-header">
+                <div>
+                  <span class="schedule-panel-kicker">Sinkronisasi Jadwal Real-Time</span>
+                  <h3 id="heading-today-schedule" class="schedule-panel-title">Jadwal Terpesan Lapangan A</h3>
+                </div>
+                <span id="schedule-count-badge" class="data-counter-badge">0 Sesi</span>
+              </div>
+
+              <div class="schedule-panel-body">
+                <p class="schedule-panel-note">
+                  Daftar sesi di bawah ini menunjukkan jam penggunaan Lapangan A pada hari ini agar Anda dapat memilih waktu mulai yang tidak berbenturan.
+                </p>
+
+                <div id="today-schedule-list" class="schedule-slot-list" role="region" aria-live="polite">
+                  <!-- Diisi secara dinamis oleh loadJadwalLapangan() di script.js -->
+                </div>
+              </div>
+            </aside>
+          </div>
+        </section>
+
+      </div>
+
+      <!-- Footer Situs -->
+      <footer class="site-footer">
+        <div class="footer-inner">
+          <div>
+            <strong class="footer-brand-title">SportSync IoT Smart Court Arena</strong>
+            <p class="footer-brand-desc">
+              Platform reservasi terintegrasi aktuator kelistrikan Relay, lampu indikator status, dan sensor keamanan anti-penyusup.
+            </p>
+          </div>
+          <div>
+            <span>© 2026 SportSync Arena. Seluruh hak cipta dilindungi.</span>
+          </div>
+        </div>
+      </footer>
+    </div>
+
+    <!-- TAB 2: RIWAYAT BOOKING PELANGGAN -->
+    <div id="page-history" class="tab-page">
+      <div class="page-container">
+        <div class="data-card">
+          <div class="data-card-header">
+            <div>
+              <h1 class="data-card-title">Riwayat Reservasi Anda</h1>
+              <p class="data-card-subtitle">Daftar transaksi sewa dan bukti pembayaran</p>
+            </div>
+            <span id="history-count" class="data-counter-badge">0 Transaksi</span>
+          </div>
+
+          <div class="table-responsive" role="region" aria-label="Tabel Riwayat Reservasi" tabindex="0">
+            <table class="app-table">
+              <thead>
+                <tr>
+                  <th scope="col">ID Booking</th>
+                  <th scope="col">Lapangan</th>
+                  <th scope="col">Jadwal Main</th>
+                  <th scope="col">Durasi</th>
+                  <th scope="col">Status Pembayaran</th>
+                  <th scope="col">Aksi</th>
+                </tr>
+              </thead>
+              <tbody id="history-tbody">
+                <tr id="history-empty-row">
+                  <td colspan="6" class="empty-state-cell">
+                    <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                      <path stroke-linecap="round" stroke-linejoin="round" stroke-width="1.5" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2"/>
+                    </svg>
+                    <p class="font-bold text-foreground">Belum ada riwayat booking</p>
+                    <p class="text-xs text-muted">Lakukan pemesanan pertama Anda melalui halaman Daftar Lapangan.</p>
+                  </td>
+                </tr>
+              </tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </main>
+
+  <!-- MODAL 1: FORM BOOKING & PEMBAYARAN -->
+  <div id="modal-overlay" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-booking-title">
+    <div id="modal-box" class="modal-dialog">
+
+      <!-- Step 1: Form Pemesanan -->
+      <div id="step-form">
+        <div class="modal-header">
+          <h2 id="modal-booking-title" class="modal-title">Form Reservasi Lapangan</h2>
+          <button onclick="closeModal()" class="modal-close-btn" type="button" aria-label="Tutup form modal">✕</button>
+        </div>
+        <div class="modal-body">
+          <div class="selected-court-banner">
+            <span class="selected-court-label">Lapangan Terpilih</span>
+            <p id="form-court-name" class="selected-court-name"></p>
+          </div>
+
+          <!-- Input Jadwal Main -->
+          <div class="form-group modal-field-group">
+            <label class="form-label" for="input-waktu-mulai">Waktu Mulai Main</label>
+            <input type="datetime-local" id="input-waktu-mulai" class="form-input form-input-plain" required />
+          </div>
+
+          <!-- Durasi Main -->
+          <div class="form-group">
+            <label class="form-label">Durasi Main</label>
+            <div class="duration-selector" id="duration-grid" role="group" aria-label="Pilih durasi sewa">
+              <button class="duration-btn active" data-val="1" type="button">1 Jam</button>
+              <button class="duration-btn" data-val="2" type="button">2 Jam</button>
+              <button class="duration-btn" data-val="3" type="button">3 Jam</button>
+              <button class="duration-btn" data-val="4" type="button">4 Jam</button>
+            </div>
+          </div>
+
+          <div class="summary-price-box">
+            <span class="price-label">Biaya Sewa Total</span>
+            <span id="price-display" class="price-value">Rp 50.000</span>
+          </div>
+        </div>
+
+        <!-- Inline error — ditampilkan oleh showModalError() saat booking ditolak -->
+        <div id="modal-booking-error" class="modal-inline-error hidden" role="alert" aria-live="assertive">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 14l2-2m0 0l2-2m-2 2l-2-2m2 2l2 2m7-2a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <span class="modal-error-text"></span>
+        </div>
+
+        <div class="modal-footer">
+          <button onclick="closeModal()" class="btn-action-outline modal-action-btn" type="button">Batalkan</button>
+          <button id="btn-proceed-payment" class="btn-action-primary modal-action-btn" type="button">Lanjut Pembayaran</button>
+        </div>
+      </div>
+
+      <!-- Step 2: Proses Pembayaran -->
+      <div id="step-loading" class="hidden">
+        <div class="modal-body modal-loading-body">
+          <svg xmlns="http://www.w3.org/2000/svg" width="38" height="38" fill="none" viewBox="0 0 24 24" stroke="currentColor" class="modal-loading-icon" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 8v4l3 3m6-3a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <h3 class="modal-loading-title">Memproses Konfirmasi Pembayaran...</h3>
+          <p class="modal-loading-sub">Menyinkronkan jadwal pemesanan ke sistem otomasi lapangan</p>
+          <div class="progress-track">
+            <div id="loading-fill" class="progress-fill"></div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Step 3: Bukti Pembayaran Sukses -->
+      <div id="step-success" class="hidden">
+        <div class="modal-header">
+          <h2 class="modal-title modal-title-success">✓ Pemesanan Berhasil</h2>
+          <button onclick="closeModal()" class="modal-close-btn" type="button" aria-label="Tutup bukti pembayaran">✕</button>
+        </div>
+        <div class="modal-body">
+          <p class="receipt-intro">
+            Pembayaran sudah diterima. Lampu lapangan menyala otomatis pada jam mulai yang Anda pesan.
+          </p>
+
+          <div class="ticket-wrapper receipt-sheet">
+            <div class="receipt-head">
+              <div>
+                <span class="receipt-kicker">SportSync Arena</span>
+                <span class="receipt-doc-title">Bukti Pembayaran Resmi</span>
+              </div>
+              <span class="receipt-status" id="sukses-status">-</span>
+            </div>
+
+            <div class="receipt-id-block">
+              <span class="receipt-label">ID Booking</span>
+              <span class="receipt-id" id="sukses-id-booking">BK-00000000</span>
+            </div>
+
+            <div class="receipt-rows">
+              <div class="receipt-row">
+                <span class="receipt-label">Nama Pelanggan</span>
+                <span class="receipt-val" id="sukses-nama-pelanggan">-</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Lapangan</span>
+                <span class="receipt-val" id="sukses-nama-lapangan">-</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Cabang Olahraga</span>
+                <span class="receipt-val" id="sukses-olahraga">-</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Tanggal</span>
+                <span class="receipt-val" id="sukses-tanggal">-</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Jam Mulai</span>
+                <span class="receipt-val" id="sukses-jam-mulai">-</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Jam Selesai</span>
+                <span class="receipt-val" id="sukses-jam-selesai">-</span>
+              </div>
+              <div class="receipt-row">
+                <span class="receipt-label">Durasi</span>
+                <span class="receipt-val" id="sukses-durasi">-</span>
+              </div>
+              <div class="receipt-row" id="sukses-row-bayar">
+                <span class="receipt-label">Waktu Pembayaran</span>
+                <span class="receipt-val" id="sukses-waktu-bayar">-</span>
+              </div>
+            </div>
+
+            <div class="receipt-total">
+              <span>Total Pembayaran</span>
+              <span id="sukses-total">Rp 0</span>
+            </div>
+
+            <div class="receipt-code-block">
+              <div class="ticket-qr-frame">
+                <canvas id="qr-canvas" width="200" height="200" role="img" aria-label="Kode QR referensi booking"></canvas>
+              </div>
+              <span class="receipt-label">Kode Booking</span>
+              <div class="ticket-access-code" id="access-code">BK-00000000</div>
+            </div>
+          </div>
+
+          <div class="iot-notice-box">
+            <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+              <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+            </svg>
+            <p>Anda tidak perlu scan apa pun di lapangan. Lampu menyala saat jam mulai tiba dan mati saat durasi sewa habis.</p>
+          </div>
+        </div>
+        <div class="modal-footer">
+          <button onclick="closeModal()" class="btn-action-primary" type="button">Selesai &amp; Tutup</button>
+        </div>
+      </div>
+
+    </div>
+  </div>
+
+  <!-- MODAL 2: BUKTI PEMBAYARAN DARI RIWAYAT -->
+  <div id="modal-tiket" class="modal-overlay hidden" role="dialog" aria-modal="true" aria-labelledby="modal-ticket-title">
+    <div class="modal-dialog">
+      <div class="modal-header">
+        <h2 id="modal-ticket-title" class="modal-title">Bukti Pembayaran</h2>
+        <button onclick="tutupModalTiket()" class="modal-close-btn" type="button" aria-label="Tutup bukti pembayaran">✕</button>
+      </div>
+
+      <div class="modal-body">
+        <div class="ticket-wrapper receipt-sheet">
+          <div class="receipt-head">
+            <div>
+              <span class="receipt-kicker">SportSync Arena</span>
+              <span class="receipt-doc-title">Bukti Pembayaran Resmi</span>
+            </div>
+            <span class="receipt-status" id="tiket-status">-</span>
+          </div>
+
+          <div class="receipt-id-block">
+            <span class="receipt-label">ID Booking</span>
+            <span class="receipt-id" id="tiket-id-booking">BK-00000000</span>
+          </div>
+
+          <div class="receipt-rows">
+            <div class="receipt-row">
+              <span class="receipt-label">Nama Pelanggan</span>
+              <span class="receipt-val" id="tiket-nama-pelanggan">-</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Lapangan</span>
+              <span class="receipt-val" id="tiket-nama-lapangan">-</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Cabang Olahraga</span>
+              <span class="receipt-val" id="tiket-olahraga">-</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Tanggal</span>
+              <span class="receipt-val" id="tiket-jadwal">-</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Jam Mulai</span>
+              <span class="receipt-val" id="tiket-jam-mulai">-</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Jam Selesai</span>
+              <span class="receipt-val" id="tiket-jam-selesai">-</span>
+            </div>
+            <div class="receipt-row">
+              <span class="receipt-label">Durasi</span>
+              <span class="receipt-val" id="tiket-durasi">-</span>
+            </div>
+            <div class="receipt-row" id="tiket-row-bayar">
+              <span class="receipt-label">Waktu Pembayaran</span>
+              <span class="receipt-val" id="tiket-waktu-bayar">-</span>
+            </div>
+          </div>
+
+          <div class="receipt-total">
+            <span>Total Pembayaran</span>
+            <span id="tiket-total">Rp 0</span>
+          </div>
+
+          <div class="receipt-code-block">
+            <div class="ticket-qr-frame">
+              <canvas id="qrcode-tiket" width="200" height="200" role="img" aria-label="Kode QR referensi booking"></canvas>
+            </div>
+            <span class="receipt-label">Kode Booking</span>
+            <div class="ticket-access-code" id="tiket-kode-booking">BK-00000000</div>
+          </div>
+        </div>
+
+        <div class="iot-notice-box">
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"/>
+          </svg>
+          <p>Lampu lapangan menyala otomatis pada jam mulai. Kode Booking di atas hanya kode referensi, bukan tiket masuk.</p>
+        </div>
+      </div>
+
+      <div class="modal-footer">
+        <button onclick="tutupModalTiket()" class="btn-action-primary" type="button">Tutup Bukti Pembayaran</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toast-container" aria-live="polite" aria-atomic="false"></div>
+
+  <script src="script.js"></script>
+</body>
+</html>

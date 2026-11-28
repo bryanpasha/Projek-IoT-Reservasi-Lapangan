@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportSync Arena — Masuk Akun</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <main class="auth-page-wrapper">
+    <section class="auth-panel" aria-labelledby="login-heading">
+
+      <!-- Navy Architectural Header Band -->
+      <header class="auth-panel-header">
+        <div class="auth-brand-row">
+          <div class="auth-brand-cluster">
+            <div class="brand-mark" aria-hidden="true">S</div>
+            <div>
+              <span class="auth-brand-name">SPORTSYNC ARENA</span>
+              <span class="auth-brand-sub">Hardcourt &amp; Smart Facility</span>
+            </div>
+          </div>
+          <!-- Court half-line & center circle SVG emblem -->
+          <svg class="auth-court-mark" xmlns="http://www.w3.org/2000/svg" width="38" height="26" viewBox="0 0 38 26" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true">
+            <rect x="1" y="1" width="36" height="24" rx="2"/>
+            <line x1="19" y1="1" x2="19" y2="25"/>
+            <circle cx="19" cy="13" r="5"/>
+          </svg>
+        </div>
+
+        <h1 id="login-heading" class="auth-heading">Masuk ke Akun</h1>
+        <p class="auth-subheading">Pesan jadwal lapangan olahraga dengan aktivasi lampu otomatis sesuai jam sewa.</p>
+      </header>
+
+      <!-- Form Area -->
+      <div class="auth-panel-body">
+        <form id="login-form" onsubmit="handleLogin(event)" novalidate class="auth-form">
+
+          <!-- Email -->
+          <div class="form-group">
+            <label class="form-label" for="login-email">Alamat Email</label>
+            <div class="form-input-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/>
+              </svg>
+              <input id="login-email" type="email" class="form-input" placeholder="nama@email.com" autocomplete="email" required />
+            </div>
+            <p id="login-email-err" class="form-error-msg hidden">Alamat email wajib diisi.</p>
+          </div>
+
+          <!-- Password -->
+          <div class="form-group">
+            <label class="form-label" for="login-password">Kata Sandi</label>
+            <div class="form-input-wrap">
+              <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" stroke="currentColor" aria-hidden="true">
+                <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 15v2m-6 4h12a2 2 0 002-2v-6a2 2 0 00-2-2H6a2 2 0 00-2 2v6a2 2 0 002 2zm10-10V7a4 4 0 00-8 0v4h8z"/>
+              </svg>
+              <input id="login-password" type="password" class="form-input" placeholder="Masukkan kata sandi" autocomplete="current-password" required />
+            </div>
+            <p id="login-password-err" class="form-error-msg hidden">Kata sandi wajib diisi.</p>
+          </div>
+
+          <p id="login-server-err" class="form-error-msg hidden" role="alert"></p>
+
+          <button type="submit" class="btn-action-primary" id="login-btn">
+            <span id="login-btn-text">Masuk ke Platform</span>
+          </button>
+
+        </form>
+
+        <div class="auth-footer-switch">
+          Belum memiliki akun?
+          <a href="/register" class="auth-switch-link">Daftar Akun Baru</a>
+        </div>
+      </div>
+
+    </section>
+  </main>
+
+  <script src="script.js"></script>
+</body>
+</html>
