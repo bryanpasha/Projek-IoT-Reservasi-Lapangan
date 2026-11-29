@@ -126,7 +126,7 @@ Buka `firmware/esp32_lapangan/esp32_lapangan.ino` lalu sesuaikan bagian konfigur
 
 ## Tim Pengembang & Informasi Akademik
 
-Proyek Akhir Mata Kuliah **Praktikum Internet of Things (IoT)** - **Kelompok 43** (**Kelas Praktikum IF-F**)  
+Proyek Akhir Mata Kuliah **Praktikum Internet of Things (IoT)** - **Kelompok 42** (**Kelas Praktikum IF-F**)  
 Program Studi Informatika, Fakultas Teknik Industri, Universitas Pembangunan Nasional "Veteran" Yogyakarta (2026)
 
 | Nama Anggota | NIM | Kelas Teori |
