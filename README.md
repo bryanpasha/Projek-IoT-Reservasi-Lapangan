@@ -35,7 +35,7 @@ cp .env.example .env
 ```
 Sesuaikan isi `.env` dengan lingkungan lokal Anda:
 - **Kredensial MySQL:** Atur `DB_HOST`, `DB_USER`, `DB_PASSWORD`, dan `DB_NAME` (default XAMPP: `DB_USER=root`, `DB_PASSWORD=` kosong).
-- **Topic Prefix MQTT (Penting):** Ubah `MQTT_TOPIC_PREFIX=kelompok43/` agar cocok dengan konstanta `PREFIX` pada firmware ESP32 (`esp32_lapangan.ino`).
+- **Topic Prefix MQTT (Penting):** Ubah `MQTT_TOPIC_PREFIX=kelompok42/` agar cocok dengan konstanta `PREFIX` pada firmware ESP32 (`esp32_lapangan.ino`).
 
 ### 3. Instalasi Dependensi Node.js
 Jalankan perintah berikut di direktori root proyek:
@@ -82,13 +82,13 @@ Server berjalan secara default pada `http://localhost:3000`:
 Sistem menggunakan broker MQTT untuk komunikasi dua arah antara backend Node.js dan ESP32 (`esp32-gate-1` pada Lapangan A):
 
 - **Broker Default:** `broker.hivemq.com` (Port: `1883`, QoS 1)
-- **Topic Prefix Default:** `kelompok43/` (diatur melalui `MQTT_TOPIC_PREFIX` di `.env`)
+- **Topic Prefix Default:** `kelompok42/` (diatur melalui `MQTT_TOPIC_PREFIX` di `.env`)
 
 Daftar topik MQTT (detail kontrak payload dapat dilihat di [MQTT_CONTRACT.md](MQTT_CONTRACT.md)):
-- `kelompok43/futsal/iot/qr/response`: Perintah `COURT_START` dari cron job backend ke ESP32 saat jadwal dimulai.
-- `kelompok43/futsal/iot/court/control`: Perintah kontrol perangkat (`COURT_EXPIRED`, `STOP`, dan `ALARM_OFF`).
-- `kelompok43/futsal/iot/pir/motion`: Publikasi peringatan deteksi gerakan (`motion_detected: true`) dari ESP32 ke backend saat lapangan kosong.
-- `kelompok43/futsal/iot/pir/command`: Perintah perubahan mode sensor PIR (`ENABLED` / `DISABLED`) dari Dashboard Admin (retained).
+- `kelompok42/futsal/iot/qr/response`: Perintah `COURT_START` dari cron job backend ke ESP32 saat jadwal dimulai.
+- `kelompok42/futsal/iot/court/control`: Perintah kontrol perangkat (`COURT_EXPIRED`, `STOP`, dan `ALARM_OFF`).
+- `kelompok42/futsal/iot/pir/motion`: Publikasi peringatan deteksi gerakan (`motion_detected: true`) dari ESP32 ke backend saat lapangan kosong.
+- `kelompok42/futsal/iot/pir/command`: Perintah perubahan mode sensor PIR (`ENABLED` / `DISABLED`) dari Dashboard Admin (retained).
 
 ---
 
@@ -117,7 +117,7 @@ Buka **Arduino IDE** -> **Sketch** -> **Include Library** -> **Manage Libraries.
 ### Konfigurasi Sebelum Upload ke ESP32
 Buka `firmware/esp32_lapangan/esp32_lapangan.ino` lalu sesuaikan bagian konfigurasi atas:
 1. Isi `WIFI_SSID` dan `WIFI_PASS` sesuai jaringan Wi-Fi 2.4 GHz yang digunakan.
-2. Pastikan `MQTT_SERVER` (`"broker.hivemq.com"`), `PREFIX` (`"kelompok43/"`), `ID_LAPANGAN` (`1`), dan `DEVICE_ID` (`"esp32-gate-1"`) sama dengan pengaturan backend di `.env`.
+2. Pastikan `MQTT_SERVER` (`"broker.hivemq.com"`), `PREFIX` (`"kelompok42/"`), `ID_LAPANGAN` (`1`), dan `DEVICE_ID` (`"esp32-gate-1"`) sama dengan pengaturan backend di `.env`.
 3. Setelah terunggah, tunggu minimal 30 detik pertama agar sensor PIR menyelesaikan fase pemanasan (`PIR_WARMUP`) dan sinkronisasi waktu NTP selesai.
 
 > **Peringatan Keamanan:** Jangan pernah melakukan *commit* atau mengunggah file firmware yang masih berisi `WIFI_SSID` dan `WIFI_PASS` pribadi ke repositori publik.

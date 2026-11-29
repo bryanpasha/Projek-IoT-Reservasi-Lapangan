@@ -7,7 +7,7 @@ c.on('connect', () => {
     motion_detected: true,
     timestamp: new Date().toISOString()
   });
-  c.publish('kelompok43/futsal/iot/pir/motion', msg, { qos: 1 }, () => {
+  c.publish('kelompok42/futsal/iot/pir/motion', msg, { qos: 1 }, () => {
     console.log('Pesan terkirim ke broker');
     c.end();
   });

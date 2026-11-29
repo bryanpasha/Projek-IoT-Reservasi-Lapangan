@@ -10,8 +10,8 @@
  *  Backend ──publish──►  broker  ──subscribe──►  ESP32
  *
  * Semua topic menggunakan prefix yang bisa dikonfigurasi via env var
- * MQTT_TOPIC_PREFIX (default: "kelompok43/").
- * Contoh topic lengkap: kelompok43/futsal/iot/qr/request
+ * MQTT_TOPIC_PREFIX (default: "kelompok42/").
+ * Contoh topic lengkap: kelompok42/futsal/iot/qr/request
  */
 
 const mqtt = require('mqtt');
@@ -23,7 +23,7 @@ const BROKER_URL = `mqtt://${process.env.MQTT_HOST || 'broker.hivemq.com'}:${
 }`;
 
 const CLIENT_OPTIONS = {
-  clientId: process.env.MQTT_CLIENT_ID || `backend-kelompok43-${Date.now()}`,
+  clientId: process.env.MQTT_CLIENT_ID || `backend-kelompok42-${Date.now()}`,
   // Kosongkan jika broker tidak memerlukan autentikasi (HiveMQ publik tidak perlu)
   username: process.env.MQTT_USERNAME || undefined,
   password: process.env.MQTT_PASSWORD || undefined,
@@ -36,7 +36,7 @@ const CLIENT_OPTIONS = {
 
 // ── Prefix topic — satu tempat untuk mengubah semua topic ─────
 // Ubah MQTT_TOPIC_PREFIX di file .env jika ingin pakai prefix lain.
-const PREFIX = (process.env.MQTT_TOPIC_PREFIX || 'kelompok43/');
+const PREFIX = (process.env.MQTT_TOPIC_PREFIX || 'kelompok42/');
 
 // ── Nama-nama topic MQTT (semua sudah menyertakan prefix) ─────
 const TOPICS = {

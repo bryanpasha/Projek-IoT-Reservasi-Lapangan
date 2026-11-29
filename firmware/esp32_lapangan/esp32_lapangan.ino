@@ -1,5 +1,5 @@
 // =====================================================================
-//  Firmware ESP32 - Platform Reservasi Lapangan IoT (Kelompok 43)
+//  Firmware ESP32 - Platform Reservasi Lapangan IoT (Kelompok 42)
 //  Mengikuti MQTT_CONTRACT.md. Butuh library: PubSubClient, ArduinoJson 7
 //
 //  PENTING: file ini berisi password Wi-Fi. JANGAN dibagikan atau
@@ -21,7 +21,7 @@ const char* DEVICE_ID   = "esp32-gate-1";
 // ----- Broker & topik (harus sama dengan backend) -----
 const char*    MQTT_SERVER = "broker.hivemq.com";
 const uint16_t MQTT_PORT   = 1883;
-const String   PREFIX      = "kelompok43/";
+const String   PREFIX      = "kelompok42/";
 const String   T_QR_REQ    = PREFIX + "futsal/iot/qr/request";
 const String   T_QR_RES    = PREFIX + "futsal/iot/qr/response";
 const String   T_CONTROL   = PREFIX + "futsal/iot/court/control";
@@ -238,7 +238,7 @@ void pastikanKoneksi() {
 
   if (!mqtt.connected() && millis() - lastMqtt > 5000) {
     lastMqtt = millis();
-    String cid = "kelompok43-esp32-" + String((uint32_t)ESP.getEfuseMac(), HEX);
+    String cid = "kelompok42-esp32-" + String((uint32_t)ESP.getEfuseMac(), HEX);
     Serial.println("[MQTT] Menyambung ke broker...");
     if (mqtt.connect(cid.c_str())) {
       Serial.println("[MQTT] Terhubung");
@@ -289,7 +289,7 @@ void setup() {
   digitalWrite(PIN_LAMPU, HIGH);
 
   Serial.println();
-  Serial.println("=== ESP32 Lapangan - Kelompok 43 ===");
+  Serial.println("=== ESP32 Lapangan - Kelompok 42 ===");
   Serial.println("Ketik token QR baru di sini lalu Enter untuk mengganti token.");
 
   mqtt.setBufferSize(1024);  // supaya pesan JSON panjang tidak dibuang
